@@ -1,0 +1,1 @@
+'standard' recomputes activations on the GPU; Unsloth's default ('unsloth') offloads them to host RAM, which paged to disk on this 16 GB laptop (~18 min/step)

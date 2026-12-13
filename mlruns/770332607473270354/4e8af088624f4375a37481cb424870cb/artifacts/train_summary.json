@@ -1,0 +1,49 @@
+{
+  "mlflow_run_id": "4e8af088624f4375a37481cb424870cb",
+  "train_runtime_min": 89.0,
+  "global_steps": 5,
+  "final_train_loss": 0.607,
+  "best_eval_loss": 0.3811013102531433,
+  "best_checkpoint": "C:\\projects\\airportdb-text2sql\\models\\llama32-1b-airportdb-lora-debug\\checkpoints\\checkpoint-5",
+  "peak_gpu_mem_gb": 2.96,
+  "trainable_params": 11272192,
+  "libs": {
+    "torch": "2.10.0+cu128",
+    "transformers": "5.17.0",
+    "trl": "1.15.0",
+    "peft": "0.22.0",
+    "unsloth": "2026.11.13",
+    "unsloth_zoo": "2026.12.4",
+    "bitsandbytes": "0.50.2",
+    "datasets": "4.8.5",
+    "accelerate": "1.16.0",
+    "mlflow": "3.18.1",
+    "triton-windows": "3.9.0.post30"
+  },
+  "log_history": [
+    {
+      "loss": 0.6070048332214355,
+      "grad_norm": 1.5080227851867676,
+      "learning_rate": 2.9289321881345254e-05,
+      "epoch": 0.038910505836575876,
+      "step": 5
+    },
+    {
+      "eval_loss": 0.3811013102531433,
+      "eval_runtime": 58.5506,
+      "eval_samples_per_second": 4.253,
+      "eval_steps_per_second": 1.076,
+      "epoch": 0.038910505836575876,
+      "step": 5
+    },
+    {
+      "train_runtime": 5336.0941,
+      "train_samples_per_second": 0.015,
+      "train_steps_per_second": 0.001,
+      "total_flos": 579080129654784.0,
+      "train_loss": 0.6070048332214355,
+      "epoch": 0.038910505836575876,
+      "step": 5
+    }
+  ]
+}

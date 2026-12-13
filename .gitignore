@@ -1,0 +1,9 @@
+.venv/
+.venv-*/
+__pycache__/
+*.pyc
+models/
+logs/
+.env
+.claude/settings.local.json
+unsloth_compiled_cache/

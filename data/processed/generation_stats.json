@@ -1,0 +1,784 @@
+{
+  "seed": 3407,
+  "templates": 175,
+  "families": 115,
+  "templates_per_tier": {
+    "easy": 60,
+    "medium": 61,
+    "hard": 54
+  },
+  "accepted": 2609,
+  "rejected": 400,
+  "rejection_rate": 0.1329,
+  "rejected_by_reason": {
+    "empty_result": 67,
+    "degenerate_result": 85,
+    "tie_at_limit": 248
+  },
+  "duplicate_skips": 2490,
+  "accepted_per_tier": {
+    "easy": 768,
+    "medium": 1043,
+    "hard": 798
+  },
+  "noise_applied": {
+    "filler": 310,
+    "no_punct": 504,
+    "lowercase": 462,
+    "typo": 183,
+    "abbrev": 19
+  },
+  "pairs_with_noise": 1210,
+  "per_template": {
+    "e_airport_name_by_iata": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airport_icao_by_iata": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airport_iata_by_name": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airport_count_no_iata": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "e_airport_count_country": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airports_in_city": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airport_coords": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airport_city_country_by_name": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airports_north_of": {
+      "accepted": 12,
+      "rejected": {}
+    },
+    "e_airports_south_of": {
+      "accepted": 12,
+      "rejected": {}
+    },
+    "e_airport_count_country_city": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airline_name_by_iata": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airline_iata_by_name": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airline_count": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "e_airline_name_like": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airplane_count_capacity_gt": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_airplane_count_capacity_lt": {
+      "accepted": 9,
+      "rejected": {}
+    },
+    "e_airplane_max_capacity": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "e_airplane_avg_capacity": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "e_airplane_distinct_capacities": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "e_airplane_type_like": {
+      "accepted": 15,
+      "rejected": {
+        "empty_result": 4
+      }
+    },
+    "e_airplane_type_count": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "e_schedule_times": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_schedule_days": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_schedule_weekday_count": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_schedule_daily_count": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "e_schedule_dep_hour_count": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_schedule_overnight_count": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "e_flight_count_date": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_flight_count_flightno": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_flight_times_by_no_date": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_flight_count_month": {
+      "accepted": 9,
+      "rejected": {}
+    },
+    "e_booking_count_flight": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_booking_revenue_flight": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_booking_price_stats_flight": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_booking_expensive_flight": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_booking_avg_price_passenger_id": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_booking_count_passenger_id": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_passenger_by_passport": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_passengers_by_lastname": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_passenger_count_firstname": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_passenger_count_lastname_like": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_pd_count_country": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_pd_born_before": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_pd_female_count_country": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_pd_male_count": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "e_emp_count_dept": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_emp_avg_salary_dept": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_emp_max_salary_dept": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_emp_salary_above": {
+      "accepted": 9,
+      "rejected": {}
+    },
+    "e_emp_in_country": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_emp_female_count_dept": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_emp_born_year": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_emp_contact": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_wx_max_temp_date": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_wx_avg_humidity_station_date": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_wx_condition_count_year": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_wx_min_temp_year": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_wx_max_wind_year": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "e_wx_readings_above_temp": {
+      "accepted": 15,
+      "rejected": {
+        "empty_result": 10
+      }
+    },
+    "m_airport_departures_date": {
+      "accepted": 20,
+      "rejected": {
+        "degenerate_result": 1
+      }
+    },
+    "m_airport_arrivals_date": {
+      "accepted": 20,
+      "rejected": {
+        "degenerate_result": 31
+      }
+    },
+    "m_airport_departures_total": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_city_departures_total": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_country_departures_date": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_route_flights_range": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_route_schedule": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_flightno_route": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_flight_route_by_id": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airport_top_destinations": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_busiest_airports": {
+      "accepted": 6,
+      "rejected": {
+        "tie_at_limit": 23
+      }
+    },
+    "m_airlines_most_flights_date": {
+      "accepted": 20,
+      "rejected": {
+        "tie_at_limit": 19
+      }
+    },
+    "m_airport_airlines": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airport_city_country": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_country_airports_with_iata": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_schedule_airport_weekday": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_flightno_airline": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airline_base_airport": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airline_base_city": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airline_fleet_count": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airline_total_capacity": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airline_fleet_by_type": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_type_airplane_count": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airplanes_per_type": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "m_airplanes_per_capacity": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "m_schedule_airline_count": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airline_flights_month": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airline_flights_per_month": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airlines_top_schedule": {
+      "accepted": 3,
+      "rejected": {
+        "tie_at_limit": 46
+      }
+    },
+    "m_flight_aircraft": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_type_flights_date": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_airports_per_country_top": {
+      "accepted": 9,
+      "rejected": {}
+    },
+    "m_airports_per_city_country": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_pd_top_countries": {
+      "accepted": 9,
+      "rejected": {}
+    },
+    "m_emp_top_countries": {
+      "accepted": 9,
+      "rejected": {}
+    },
+    "m_emp_count_per_dept": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "m_emp_avg_salary_per_dept": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "m_pd_sex_breakdown_country": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_emp_top_salary": {
+      "accepted": 9,
+      "rejected": {}
+    },
+    "m_emp_top_salary_dept": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_emp_youngest_dept": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "m_emp_lowest_salary": {
+      "accepted": 9,
+      "rejected": {}
+    },
+    "m_flight_longest_date": {
+      "accepted": 20,
+      "rejected": {
+        "tie_at_limit": 44
+      }
+    },
+    "m_flightno_avg_duration": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_pax_details_passport": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_pax_details_name": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_pax_from_city": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_pax_born_year_country": {
+      "accepted": 20,
+      "rejected": {
+        "empty_result": 9
+      }
+    },
+    "m_pd_oldest": {
+      "accepted": 3,
+      "rejected": {
+        "tie_at_limit": 46
+      }
+    },
+    "m_flightno_date_bookings": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_flightno_date_revenue": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_flight_manifest": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_pax_booking_count": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_pax_total_spent": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_pax_price_range": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_booking_seat_lookup": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_pax_trips_range": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_wx_avg_temp_station_date": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_wx_condition_counts_month": {
+      "accepted": 20,
+      "rejected": {}
+    },
+    "m_wx_hottest_day_year": {
+      "accepted": 19,
+      "rejected": {
+        "tie_at_limit": 37
+      }
+    },
+    "m_wx_coldest_days_month": {
+      "accepted": 20,
+      "rejected": {
+        "tie_at_limit": 9
+      }
+    },
+    "h_pax_route_count": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_pax_airline_count": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_pax_destinations_month": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_pax_countries_visited": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_pax_favorite_airline": {
+      "accepted": 17,
+      "rejected": {
+        "tie_at_limit": 3
+      }
+    },
+    "h_pax_monthly_spend": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_pax_second_highest_price": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_flight_avg_pax_age": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_flight_old_pax_count": {
+      "accepted": 17,
+      "rejected": {
+        "degenerate_result": 1
+      }
+    },
+    "h_flight_old_pax_list": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_flight_pax_countries_having": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_flight_load_factor": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_flights_few_bookings_date": {
+      "accepted": 17,
+      "rejected": {
+        "empty_result": 1
+      }
+    },
+    "h_airlines_fleet_above_avg": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "h_airlines_fleet_having": {
+      "accepted": 12,
+      "rejected": {}
+    },
+    "h_types_many_airlines": {
+      "accepted": 12,
+      "rejected": {}
+    },
+    "h_dept_avg_salary_having": {
+      "accepted": 12,
+      "rejected": {}
+    },
+    "h_countries_many_airports": {
+      "accepted": 12,
+      "rejected": {}
+    },
+    "h_emp_above_dept_avg": {
+      "accepted": 15,
+      "rejected": {}
+    },
+    "h_emp_above_own_dept_avg_count": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "h_emp_top_per_dept": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "h_emp_youngest_per_dept": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "h_dept_female_share": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "h_types_capacity_above_avg": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "h_airlines_capacity_gt_airline": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_country_airports_no_departures": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_airports_no_flights_count": {
+      "accepted": 3,
+      "rejected": {}
+    },
+    "h_route_bidirectional": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_one_stop_reachable": {
+      "accepted": 17,
+      "rejected": {
+        "degenerate_result": 1
+      }
+    },
+    "h_domestic_routes_country": {
+      "accepted": 17,
+      "rejected": {
+        "degenerate_result": 44
+      }
+    },
+    "h_routes_between_countries": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_airline_destination_countries": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_country_airports_many_airlines": {
+      "accepted": 17,
+      "rejected": {
+        "empty_result": 25
+      }
+    },
+    "h_route_weekend_flights": {
+      "accepted": 17,
+      "rejected": {
+        "degenerate_result": 5
+      }
+    },
+    "h_airport_departures_weekday": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_airport_peak_hour": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_airport_above_avg_days": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_airport_avg_daily_departures": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_flightno_avg_bookings": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_flightno_most_booked_date": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_airline_overnight_flights": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_long_flights_from_airport": {
+      "accepted": 17,
+      "rejected": {
+        "empty_result": 6
+      }
+    },
+    "h_airline_longest_avg_duration": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_route_avg_price_month": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_route_bookings_range": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_airport_revenue_date": {
+      "accepted": 17,
+      "rejected": {
+        "degenerate_result": 2
+      }
+    },
+    "h_airport_top_airlines_pax": {
+      "accepted": 17,
+      "rejected": {
+        "empty_result": 1
+      }
+    },
+    "h_wx_days_condition_year": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_wx_monthly_avg_temp": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_wx_warm_days_having": {
+      "accepted": 17,
+      "rejected": {
+        "empty_result": 5
+      }
+    },
+    "h_wx_warmest_month": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_wx_biggest_daily_range": {
+      "accepted": 17,
+      "rejected": {
+        "tie_at_limit": 21
+      }
+    },
+    "h_wx_compare_years": {
+      "accepted": 17,
+      "rejected": {}
+    },
+    "h_wx_station_rainy_days_having": {
+      "accepted": 17,
+      "rejected": {
+        "empty_result": 6
+      }
+    }
+  }
+}

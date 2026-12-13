@@ -1,0 +1,2425 @@
+{
+  "database": "airportdb",
+  "tables": {
+    "airline": {
+      "row_count": 113,
+      "row_count_exact": true,
+      "primary_key": [
+        "airline_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "base_airport",
+          "ref_table": "airport",
+          "ref_column": "airport_id",
+          "declared": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "airline_id",
+          "type": "smallint",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 113,
+          "nulls": 0,
+          "min": 1,
+          "max": 113,
+          "sample_values": [
+            89,
+            32,
+            57,
+            23,
+            47,
+            82,
+            110,
+            16
+          ]
+        },
+        {
+          "name": "iata",
+          "type": "char(2)",
+          "nullable": false,
+          "key": "UNI",
+          "indexed": true,
+          "distinct": 113,
+          "nulls": 0,
+          "sample_values": [
+            "AF",
+            "AL",
+            "AM",
+            "AN",
+            "AR",
+            "AU",
+            "AZ",
+            "BA"
+          ]
+        },
+        {
+          "name": "airlinename",
+          "type": "varchar(30)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 113,
+          "nulls": 0,
+          "sample_values": [
+            "Afghanistan Airlines",
+            "Albania Airlines",
+            "American Samoa Airli",
+            "Angola Airlines",
+            "Argentina Airlines",
+            "Australia Airlines",
+            "Azerbaijan Airlines",
+            "Bahamas Airlines"
+          ]
+        },
+        {
+          "name": "base_airport",
+          "type": "smallint",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 113,
+          "nulls": 0,
+          "min": 1,
+          "max": 12951,
+          "sample_values": [
+            1,
+            4,
+            5,
+            7,
+            15,
+            17,
+            25,
+            27
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "airline_id": 1,
+          "iata": "AF",
+          "airlinename": "Afghanistan Airlines",
+          "base_airport": 850
+        },
+        {
+          "airline_id": 2,
+          "iata": "AL",
+          "airlinename": "Albania Airlines",
+          "base_airport": 10274
+        },
+        {
+          "airline_id": 3,
+          "iata": "AM",
+          "airlinename": "American Samoa Airli",
+          "base_airport": 9210
+        }
+      ]
+    },
+    "airplane": {
+      "row_count": 5583,
+      "row_count_exact": true,
+      "primary_key": [
+        "airplane_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "type_id",
+          "ref_table": "airplane_type",
+          "ref_column": "type_id",
+          "declared": true
+        },
+        {
+          "column": "airline_id",
+          "ref_table": "airline",
+          "ref_column": "airline_id",
+          "declared": false
+        }
+      ],
+      "columns": [
+        {
+          "name": "airplane_id",
+          "type": "int",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 5583,
+          "nulls": 0,
+          "min": 1,
+          "max": 5583,
+          "sample_values": [
+            12,
+            26,
+            29,
+            38,
+            39,
+            42,
+            80,
+            84
+          ]
+        },
+        {
+          "name": "capacity",
+          "type": "mediumint unsigned",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 12,
+          "nulls": 0,
+          "min": 50,
+          "max": 644,
+          "sample_values": [
+            150,
+            200,
+            380,
+            50,
+            335,
+            115,
+            95,
+            79
+          ]
+        },
+        {
+          "name": "type_id",
+          "type": "int",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 13,
+          "nulls": 0,
+          "min": 6,
+          "max": 316,
+          "sample_values": [
+            6,
+            18,
+            21,
+            38,
+            40,
+            41,
+            48,
+            60
+          ]
+        },
+        {
+          "name": "airline_id",
+          "type": "int",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 113,
+          "nulls": 0,
+          "min": 1,
+          "max": 113,
+          "sample_values": [
+            89,
+            32,
+            57,
+            23,
+            47,
+            82,
+            110,
+            16
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "airplane_id": 1,
+          "capacity": 150,
+          "type_id": 228,
+          "airline_id": 89
+        },
+        {
+          "airplane_id": 2,
+          "capacity": 200,
+          "type_id": 38,
+          "airline_id": 89
+        },
+        {
+          "airplane_id": 3,
+          "capacity": 380,
+          "type_id": 60,
+          "airline_id": 89
+        }
+      ]
+    },
+    "airplane_type": {
+      "row_count": 342,
+      "row_count_exact": true,
+      "primary_key": [
+        "type_id"
+      ],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "type_id",
+          "type": "int",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 342,
+          "nulls": 0,
+          "min": 1,
+          "max": 342,
+          "sample_values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "name": "identifier",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 342,
+          "nulls": 0,
+          "sample_values": [
+            "Concorde",
+            "Tupolew Tu-144",
+            "Ultraleichtflugzeug",
+            "Flugboot",
+            "Dornier Do X",
+            "Airbus A380",
+            "Airbus A310",
+            "Bristol Brabazon"
+          ]
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 342,
+          "nulls": 0,
+          "sample_values": [
+            " Die \"Aérospatiale-BAC Concorde 101/102\", kurz Concorde (französisch „Eintracht,",
+            " Die Tupolew Tu-144 (NATO-Codename: \"Charger\", engl. „Schlachtross“) war das ers",
+            " Unter Ultraleichtflugzeugen (ULs) versteht man in Europa kleine, sehr leichte m",
+            " \"Martin Chinaclipper\" Typ 130 Flugboot der 1930er Jahre Ein Flugboot, gelegentl",
+            " Zur Besatzung während des USA-Fluges gehörten Navigationsoffizier Wilhelm Niema",
+            " Der Airbus A380 (umgangssprachlich auch \"Superjumbo\" als Steigerung von Jumbo-J",
+            " Der Airbus A310 ist ein zweistrahliges Großraumflugzeug des europäischen Flugze",
+            " Die Planungsarbeiten an der \"Bristol Brabazon\" begannen mit einer Empfehlung ei"
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "type_id": 1,
+          "identifier": "Concorde",
+          "description": " Die \"Aérospatiale-BAC Concorde 101/102\", kurz Concorde (französisch „Eintracht, Einigkeit“), ist ein Überschall-Passagierflugzeug, das von 1976 bis 2003 betrieben wurde. Sie wurde in der Presse vielfach als die „Königin der Lüfte“ bezeichnet. Die Flugzeit auf ihren wichtigsten Strecken über den Atlantik zwischen Paris beziehungsweise London und New York betrug mit etwa 3 bis 3,5 Stunden etwa die Hälfte moderner Unterschallflugzeuge, die Flughöhe lag bei bis zu 18 km. Die Betreiber waren von Indienststellung bis zuletzt British Airways und Air France. Die Concorde wurde von der französischen und britischen Luftfahrtindustrie auf Basis eines Regierungsabkommens vom 29. November 1962 gemeinsam entwickelt und erreichte maximal Mach 2,23 (2.405 km/h). Sie war eine Parallelentwicklung zu der sowjetischen Tupolew Tu-144. Die Zelle wurde von Aérospatiale (heute EADS) und der British Aircraft Corporation (heute BAE Systems) entwickelt und gebaut, das Triebwerk Olympus 593 von Rolls-Royce (Bristol Siddeley) und SNECMA. Bis zum Absturz einer Concorde am 25. Juli 2000 kam es in ihrer 27-jährigen Dienstzeit zu keinen größeren Unfällen oder Problemen. Die Concorde wurde in den 1960er Jahren entwickelt und weckte großes Interesse bei den Airlines dieser Zeit. 1967 bestellte auch die Deutsche Lufthansa drei Maschinen. Nicht zuletzt wegen einer erheblichen Anzahl von Bestellungen namhafter Fluggesellschaften wurde die Entwicklung der Concorde von den beiden beteiligten Staaten Großbritannien und Frankreich freigegeben. Lediglich Air France und British Airways übernahmen ihre Concorde. Vor der Katastrophe im Juli 2000 erzielten sie auf den zuletzt ausschließlich geflogenen Routen Paris/ London – New York deutliche Gewinne. Ende der 1970er Jahre flog die Concorde in Zusammenarbeit mit British Airways auch auf den Strecken von zwei weiteren Fluggesellschaften, nämlich Singapore Airlines (geleased von British Airways) und Braniff International Airways (geleased von Air France). Eine Maschine trug auf ihrer Backbordseite die Bemalung von Singapore Airlines. 1979 wurde der Bau der Concorde nach zwei Prototypen, zwei Vorserienmodellen und 16 Serienflugzeugen eingestellt. Zu Beginn ihrer Einsatzzeit flog die Concorde auch nach Rio de Janeiro und Singapur, letztendlich blieb aber nur der Linienbetrieb zwischen Paris bzw. London und New York übrig: Zum einen war die Reichweite der Concorde mit rund 6000 Kilometern für längere Non-Stop-Flüge zu gering, zum anderen bekam die Maschine auf vielen Flughäfen keine Landegenehmigung, weil sie zu laut war. Im Charterbetrieb flog die Concorde (meist aus Prestigegründen) auch andere Flughäfen an. Diverse weltweite Ziele hatte die Concorde nur in den 1970er und frühen 1980er Jahren. Später gab es nur noch die zweimal täglich durchgeführten Linienflüge zwischen London bzw. Paris und New York sowie den immer samstags stattfindenden Flug zwischen London und Barbados (letztmalig am 13. August 2003). Im Sommer 2000 wurden darüber hinaus auch Concorde-Flüge zwischen New York und Barbados angeboten, die ebenfalls immer samstags stattfanden. Jedoch wurden diese Flüge nach dem Absturz in Paris und der späteren Wiedererteilung der Flugtauglichkeit nicht wieder aufgenommen. Die Tupolew Tu-144 ähnelte in Auslegung und Leistung der Concorde und wies ein ähnliches Tragwerk mit hinten gruppierten Triebwerken sowie eine absenkbare Nase auf, welche die Sicht der Piloten im Landeanflug verbesserte. Diese Ähnlichkeiten veranlassten westliche Medien zu Gerüchten über mögliche Industriespionage und verpassten der Tupolew Tu-144 den Spitznamen \"Konkordski\". Diese Vorwürfe konnten allerdings nie bestätigt werden, zumal der Jungfernflug des aerodynamisch allerdings nicht ausgereiften Tu-144 Prototyps (Kennung 68001) am 31. Dezember 1968 noch vor dem der Concorde (März 1969) stattfand. Außerdem können die Ähnlichkeiten daher kommen, dass die Erbauer vor denselben technischen und aerodynamischen Problemen standen. Spätere Versionen der Tu-144 wiesen allerdings wie die Concorde zwei getrennte Triebwerksgondeln mit je zwei Triebwerken auf. Auch von sowjetischer Seite wurden ähnliche Vorwürfe gegenüber dem Westen gemacht. Die Concorde in Deutschland. Am 22. April 1972 landete erstmals eine Concorde auf deutschem Boden. Anlässlich der Internationalen Luft- und Raumfahrtausstellung auf dem Flughafen Hannover präsentierte die British Aircraft Corporation dem Publikum den britischen Prototyp. Am 22. und 23. April war die Concorde dort sowohl am Boden als auch bei mehreren Präsentationsflügen in der Luft zu sehen. In den frühen 80ern begann British Airways, gefolgt von Air France, regelmäßig Charterflüge von Deutschland aus anzubieten. Ausgangspunkt waren anfangs die Flughäfen Hannover und Bonn, später auch Berlin-Tegel, Hamburg, Frankfurt und München. Am 19. Juli 1986 landete die Concorde in Nürnberg. Zusätzlich gab es bis in die späten 90er regelmäßige Sonderflüge zu Großveranstaltungen wie der Hannover Messe. Zu einem besonderen Zweck war eine Concorde der Air France mit Kapitän Yves Pecresse 1999 in Berlin. Vom Flughafen Schönefeld aus waren am 19., 20., und 21. März 1999 insgesamt vier Benefizflüge zum Polarkreis und zurück geplant. Bei einem Ticketpreis von 2222 Mark ließen sich jedoch nur genug Tickets für drei Flüge verkaufen, so dass der vierte ausfiel. Die Aktion wurde von einem großen Menschenauflauf am Flughafen begleitet. Sie führte allerdings wegen der ungewöhnlich hohen Lärmbelästigung auch zu Protesten in der Region. Aufgrund der spektakulären Ansicht der Concorde in Abflug- und Landekonfiguration kam der Autoverkehr auf Zubringerstraßen punktuell zum Erliegen. Am 18. März 1986 landete erstmals eine Concorde in der DDR. Anlässlich des an diesem Tage auf der Leipziger Messe stattfindenden Frankreich-Tages flog eine Concorde der Air France (F-BVFF) den Flughafen Leipzig-Schkeuditz an. Einen Tag später landete auch eine Concorde der British Airways in Leipzig. Dabei flogen die Maschinen einen Umweg über Nord- und Ostsee, einerseits um den Passagieren einen Überschallflug zu ermöglichen, andererseits weil der Überflug der innerdeutschen Grenze aus politischen Gründen nicht möglich war. Normalerweise war der Flug mit Überschallgeschwindigkeit über dem europäischen Festland nicht gestattet, doch beim ersten Einflug in die DDR durfte die Concorde der Air France über dem nördlichen Teil der DDR mit Mach 1,5 fliegen. Dieser Bereich wurde auch sonst durch Militärflugzeuge regelmäßig im Überschallbereich durchflogen. Die Concorde war in den folgenden Jahren ein regelmäßiger Gast im Leipziger Messeflugverkehr. Am 1. Mai 1998 war die Concorde F-BVFA anlässlich des 35. Jahrestages der Unterzeichnung der Elysée-Verträge auf dem Stuttgarter Flughafen zu bewundern. Nur etwa einen Monat vor ihrem Absturz gastierte die Concorde F-BTSC anlässlich der Flugshow \"Hahn in Motion\" unter dem Kommando von Christian Marty, dem Kapitän des Unglücksflugs AF 4590, auf dem Flughafen Hahn im rheinland-pfälzischen Lautzenhausen. Ende der Concorde. Heckansicht einer startenden Concorde in British-Airways-Lackierung Das Ende der Concorde nahte mit dem Absturz der Maschine F-BTSC am 25. Juli 2000: Offiziell wurde beim Start des Air-France-Fluges 4590 auf dem Flughafen Paris-Charles de Gaulle ein Reifen von einem auf der Startbahn liegenden Metallteil zerfetzt, das vom Triebwerk einer kurz vorher gestarteten DC-10 der Continental Airlines abgefallen war. Die Air France stellte daraufhin den Flugbetrieb der Concorde ein, die britische Flugaufsicht entzog der Concorde die Flugtauglichkeitsbescheinigung, die sie erst nach zahlreichen Konstruktionsänderungen wieder erlangte. Insbesondere entwickelten die Briten eine Verstärkung der Tanks aus eingelegten Matten, bestehend aus Kevlar, während der französische Reifenhersteller Michelin einen stabileren Reifen entwarf, der nun auch beim Airbus A380 zum Einsatz kommt. Durch diese Veränderungen, die rund hundert Millionen Euro gekostet haben sollen, wurde die Concorde kaum schwerer (BA entwickelte neue, leichtere Passagiersitze, zudem wurde die maximale Passagierkapazität geringfügig verringert). Am 7. November 2001 wurde der Linienbetrieb zwischen Paris bzw. London und New York wieder aufgenommen. Aufgrund ausbleibender Passagiere und neuer Sicherheitsmängel erklärten Air France und British Airways jedoch am 10. April 2003, dass der Linienflugbetrieb mit der Concorde im Laufe des Jahres 2003 eingestellt werde. Als weiterer Grund für diese Entscheidung ist allerdings anzunehmen, dass der Ersatzteilehersteller EADS die Preise für die Ersatzteile den tatsächlichen Kosten anpassen wollte. Der letzte Flug einer Air-France-Concorde fand am 27. Juni 2003 statt. British Airways beendete die Concorde-Flüge am 24. Oktober 2003. Der allerletzte Concorde-Flug, mit der Maschine der Kennung G-BOAF, fand am 26. November 2003 unter Leitung von Chefpilot Mike Bannister von London-Heathrow zum Luftfahrtmuseum in Filton statt. Die meisten Maschinen sind durch Demontage von Teilen derzeit nicht mehr flugfähig. Es gibt aber keine Aussagen, ob eine Wiederzulassung für alle Zeit wirklich ausgeschlossen ist. Im Mai 2010 teilte die britische Gruppe \"Rettet die Concorde\" (SCG) mit, dass sieben Jahre nach dem Dienstende der Concorde französische Luftfahrtexperten Triebwerktests auf dem Flughafen Paris-Le Bourget durchführen. Neue Flüge sind laut SCG jedoch nur für kulturelle Zwecke geplant. Die Gruppe hofft, dass die Concorde zur Eröffnungszeremonie der Olympischen Spiele 2012 in London fliegt. Am 17. Juni 1974 startete eine Concorde der Air France in Boston zum Flug nach Paris-Orly, gleichzeitig mit einer Boeing 747, die von Paris nach Boston abhob. In Orly verbrachte die Concorde 68 Minuten zum Auftanken am Boden. Anschließend flog sie zurück nach Boston – und landete dort zehn Minuten früher als die 747. Am 22. August 1978 hatte der einstige Air-France-Flugkapitän Fernand Andreani in einer Concorde die Strecke Paris – New York mit einer Durchschnittsgeschwindigkeit von 1669 km/h in drei Stunden, 30 Minuten und 11 Sekunden geschafft. Der bis heute bestehende Streckenrekord mit einer Durchschnittsgeschwindigkeit von 1763 km/h wurde am 1. April 1981 von Pierre Chanoine aufgestellt. Vom 15. bis 17. August 1995 gelang einer Concorde der Air France, Flugnummer AF1995, mit 31 Stunden, 27 Minuten und 49 Sekunden der schnellste Flug um die Welt. Der Flug wurde vom US-amerikanischen Rechtsanwalt Donald Pevsner organisiert und im Rahmen einer Werbeaktion zusammen mit einer Brauerei durchgeführt. Gemessen wurde hierbei die gesamte Zeit, die vom Start in Paris bis zur Landung auf dem Ausgangsflughafen vergangen war, inklusive sämtlicher Zwischenstopps in Toulouse, Dubai, Bangkok, Guam, Honolulu und Acapulco. Auf der 36.784 Kilometer langen Flugreise konnten die Passagiere je zwei Sonnenauf- und Untergänge miterleben. Am 7. Februar 1996 legte eine Concorde der British Airways die Strecke New York – London in 2 Stunden, 52 Minuten und 59 Sekunden zurück. Dies ist bis heute Rekord für die schnellste Atlantiküberquerung in der zivilen Luftfahrtgeschichte. Am 11. August 1999 flogen zwei British-Airways- und eine Air-France-Concorde während der totalen Sonnenfinsternis mit zweifacher Schallgeschwindigkeit mit dem Mondschatten über den Nordatlantik. So konnten die rund 300 Passagiere eine 3 bis 4 Mal längere totale Sonnenfinsternis sehen als die Betrachter am Boden (siehe auch: Werner Raffetseder - \"Festival de la Concorde\"). Ein ähnliches Unternehmen gab es zuvor bereits während einer Sonnenfinsternis 1973. Auch wurden Flüge zum Jahreswechsel angeboten, bei denen man zweimal Silvesterabend feiern konnte: Einmal in Paris und wenige Stunden später nochmals in New York. Phil Collins konnte mit Hilfe der Concorde bei dem ursprünglichen Live-Aid-Konzert am 13. Juli 1985 beiderseits des Atlantiks auftreten. Zuerst im Londoner Wembley-Stadion und anschließend im John-F.-Kennedy-Stadion in Philadelphia. Die Entwicklung der Concorde wurde ausschließlich durch die staatliche Finanzierung der hohen Entwicklungskosten ermöglicht. Im laufenden Betrieb flog die Concorde nur teilweise Gewinne ein. Neben den Rekordleistungen, die durch Überschallflüge erzielt wurden, ist vor allem der Fortschritt, der in der Luftfahrttechnologie durch die Entwicklung der Concorde und auch der Tu-144 erzielt wurde, so bedeutend, dass bis heute alle Flugzeughersteller hiervon profitieren. Auch im industriell-wirtschaftlichen Sektor war das Concorde-Projekt wegbereitend für die Zusammenarbeit etwa im Airbus-Bereich. Technik der Concorde. Die Concorde hatte im Vergleich zu anderen Verkehrsflugzeugen aufgrund ihrer hohen Geschwindigkeit und der damit einhergehenden Konstruktion einige Besonderheiten aufzuweisen. RumpfDie Concorde ist zum großen Teil aus einer Aluminiumlegierung konstruiert und im geringeren Teil aus einer hitzebeständigen Nickellegierung sowie Edelstahl und Titan in kritischen Bereichen. Die Tragflächen bestehen aus einem Torsionskasten, in dem sich viele Holme befinden, während der Rumpf in einer konventionellen Halbschalenbauweise ausgeführt ist. Die Concorde besitzt drei Hydrauliksysteme (green, blue, yellow). Eines davon ist für die Klimaanlage und die Drucksysteme zuständig. Da die Concorde über kein Höhenleitwerk verfügt, befinden sich die Steuerflächen ausschließlich an den Abrisskanten der Tragflächen. Das konventionelle Ruder wurde dabei durch kombinierte Höhen- und Querruder (Elevons) unterstützt. Diese können im Parallelbetrieb zur Höhensteuerung eingesetzt werden. Im Differentialbetrieb steuern die Elevons die Querlage der Maschine; diese wirken sich wie die üblichen Querruder aus. Die kombinierten Höhen- und Querruder können gleichzeitig für Bewegungen um die Quer- und um die Längsachse eingesetzt werden. Das gesamte System ist gegen mögliche Ausfälle mehrfach abgesichert. Die Concorde wurde für die Aufnahme von maximal 128 Passagieren zertifiziert, nach dem Unglück im Jahr 2000 und den folgenden Modifikationen betrug die maximale Passagierzahl 100 (British Airways) bzw. 92 (Air France). Die Sitze können unterschiedlich in Viererreihen angeordnet werden. Die Kabine ist mit Toiletten und zwei Küchen ausgestattet. Unter dem vorderen und hinteren Kabinenboden gibt es Stauräume für Gepäck. Die Passagierkabinentüren befinden sich auf der Backbordseite, die Versorgungskabinentüren auf der Steuerbordseite. British Airways hat die Concorde mit einer 40-sitzigen Vorderkabine und einer 60-sitzigen Hinterkabine betrieben, die von einer sechsköpfigen Besatzung betreut wurde. Es gab nur eine Klasse; die Tickets waren etwa 20 % teurer als Tickets für die erste Klasse in Unterschallflugzeugen. Den naturgemäß engeren Platzverhältnissen standen bequeme Sessel mit Lederpolstern, eine ausgezeichnete Küche mit erlesenem Porzellan und Champagner gegenüber. Allerdings bezeichneten in den letzten Jahren viele Passagiere das Geräusch- und Schwingungsverhalten als besonders unangenehm; die Concorde war in dieser Hinsicht nicht mehr zeitgemäß und erlaubte auch nur wenig konstruktive Verbesserungen. Auf dem Flug von London nach New York flog die Concorde bis zu einer Höhe von 8.400 m mit Unterschallgeschwindigkeit, bevor sie südlich von Bristol die Nachbrenner einschaltete und weiter stieg, um auf Überschallgeschwindigkeit zu beschleunigen, die etwa über der Insel Lundy erreicht wurde. So konnten die Schallwellen und der Überschallknall vom Boden ferngehalten werden. Die Concorde beschleunigte weiter auf Mach 1,7, schaltete den Nachbrenner ab und erreichte auf einer Höhe von 15.000 Metern Mach 2. Während des Reisefluges stieg sie langsam weiter bis auf etwa 17.700 Meter (cruise climb), die kurz vor Beginn des Sinkfluges zur Landung erreicht wurden. Dabei variiert diese Höhe jedoch abhängig von der Außentemperatur und der Zuladung. Konventionelle strahlgetriebene Flugzeuge fliegen im Vergleich hierzu auf einer Flughöhe von etwa 12.000 bis maximal 13.500 Metern. Aufgrund der enormen Reibungshitze verlängert sich die Concorde beim Mach-Flug um zirka 14 Zentimeter. Im Cockpit, zwischen den Instrumententafeln des Flugingenieurs, gab es zum Beispiel während eines Mach-Fluges einen fingerbreiten Spalt, der nach der Landung nicht mehr vorhanden war. Die Spitze der Concorde bildet eine hydraulisch absenkbare Nase mit versenkbarem, transparentem Visier. Bei Geschwindigkeiten von über 460 km/h wurden die Nase und der Schutzschild aus Gründen der Aerodynamik vollständig hochgezogen. In dieser Position hatten die Piloten während des regulären Fluges eine eingeschränkte Sicht nach vorne. In Höhen unter 3.000 Metern bei einer Geschwindigkeit von etwa 460 km/h wurde die Nase um 5 ° abgesenkt, was eine gute Sicht nach vorne gewährleistete. Beim Landeanflug wurde die Nase auf 12 ° abgesenkt und ermöglichte dem Piloten eine optimale Sicht auf die Landebahn. Die Sitzposition der Piloten der Concorde liegt 11,4 m vor dem Bugrad, so dass beim Einlenken auf die Start- und Landebahn die Pilotenkanzel weit über den angrenzenden Rasen hineinragt. Kapitän und Copilot sitzen nebeneinander im Cockpit, während der Flugingenieur auf einem Drehstuhl hinter dem Copiloten sitzt. Die beengten Platzverhältnisse im Cockpit erforderten eine ungewöhnliche Gestaltung der Steuerhörner, um zu vermeiden, dass eine Drehbewegung am Horn durch die Beine des Piloten behindert wird. Eine Concorde der Air France im September 1977 Begehbare Concorde F-BVFB im Auto- und Technikmuseum Sinsheim"
+        },
+        {
+          "type_id": 2,
+          "identifier": "Tupolew Tu-144",
+          "description": " Die Tupolew Tu-144 (NATO-Codename: \"Charger\", engl. „Schlachtross“) war das erste Überschallverkehrsflugzeug der Welt. Entwickelt wurde sie vom Konstruktionsbüro Tupolew des sowjetischen Flugzeugkonstrukteurs Alexei Andrejewitsch Tupolew. Die Tu-144 ähnelte in Auslegung und Leistung der Concorde und wies ein ähnliches Tragwerk mit hinten gruppierten Triebwerken sowie eine absenkbare Nase auf, welche die Sicht der Piloten im Landeanflug verbesserte. Diese Ähnlichkeiten ergaben sich aus analogen aerodynamischen und technischen Überlegungen (ähnlich einer konvergenten Evolution). Kritische Stimmen sprechen allerdings auch von umfassender Industriespionage auf beiden Seiten. Der hochentwickelten Flügelgeometrie (Form und Profil) der Concorde stellte Tupolew eine andere, recht effektive Lösung gegenüber, die aber zusätzliche Masse bedeutete. In der Serienausführung Tu-144S wurden bei Start und Landung ausfahrbare Canards benutzt. Diese gaben der Tu-144 ein mit der Concorde vergleichbares Handling im Langsamflug. Es gelang damit, die (minimale) Landegeschwindigkeit auf etwa 260 km/h zu reduzieren. Die Concorde erreichte durch ihr insgesamt besseres Flügeldesign ohne Canards eine (minimale) Landegeschwindigkeit von etwa 240 km/h. Als Antrieb verwendete Tupolew Zweistromstrahltriebwerke (ZTL) vom Typ Kusnezow NK-144 (Tu-144, Tu-144S) bzw. Kolesow RD-36-51A (Tu-144D), die Concorde dagegen Turbojets Olympus 593 von Rolls-Royce (Bristol Siddeley) und SNECMA. Bei dem damaligen Stand der Entwicklung waren die Turbojets der Concorde gerade im Überschallflug effizienter als die ZTL der Tupolew Tu-144. Erst die Ausrüstung mit den wesentlich verbesserten Kusnezow NK-321 einer in den 1990er Jahren gemeinsam mit der NASA für Forschungszwecke reaktivierten Tu-144LL ergab insgesamt etwas bessere Flugleistungen und Reichweiten im Vergleich zur Serienausführung der Concorde."
+        },
+        {
+          "type_id": 3,
+          "identifier": "Ultraleichtflugzeug",
+          "description": " Unter Ultraleichtflugzeugen (ULs) versteht man in Europa kleine, sehr leichte motorgetriebene Flugzeuge für maximal zwei Personen. Was genau unter einem Ultraleichtflugzeug zu verstehen ist, wird von Land zu Land noch sehr unterschiedlich geregelt. International gibt es unterschiedliche Ultraleicht-Flugzeugklassen mit national variierenden Zulassungsvorschriften. Demgemäß wird der Begriff \"Ultraleichtflugzeug\" mehr oder weniger umfassend für Leichtflugzeuge verwendet. In den USA werden unter \"ultralight\" ausschließlich sehr leichte einsitzige Fluggeräte verstanden. Zahlreiche europäische Ultraleichtflugzeuge fallen in den USA unter den Begriff Light Sport Aircraft (LSA). „Ultraleicht“ beschreibt zumindest im europäischen Kontext keineswegs ein extrem geringes Gewicht, sondern die Rückkehr zu alten Vorstellungen davon, was ein einfacher Zweisitzer wiegen solle. Das Gewicht der Piper Cub, eines von 1938 bis 1947 mehr als vierzehntausendmal gebauten, normal zertifizierten Flugzeugs, lag zwischen dem eines europäischen Ultraleichtflugzeuges und dem eines „Light Sport Aircraft“. Als Ultraleichtflugzeuge werden im Sprachgebrauch und in den nationalen Gesetzgebungen viele Arten von Luftsportgeräten und Leichtflugzeugen zusammengefasst. Fast alle leichten, fliegenden Objekte können als \"Ultraleichtflugzeug\" zugelassen werden: Leichtflugzeuge, Drehflügler wie Hubschrauber und Tragschrauber, motorisierte Hängegleiter, Segelflugzeuge und Motorsegler, motorisierte Gleitschirme, Wasserflugzeuge, Kunstflugzeuge, zweimotorige Kleinstflugzeuge und vieles andere mehr. Die maximale Abflugmasse (engl. \"maximum take off weight\", MTOW) der \"Ultraleichtflugzeuge\" darf in Europa bei Einsitzern 300 Kilogramm, bei Zweisitzern 450 Kilogramm, bzw. in Deutschland, Österreich und der Schweiz 472,5 Kilogramm inklusive Gesamtrettungssystem nicht überschreiten. Eine europäische Harmonisierung ist vorerst nicht in Sicht. Zwar erarbeitet seit Januar 2005 die Europäische Flugsicherheits-Agentur (EASA) eine Vereinheitlichung der verschiedenen nationalen Gesetzgebungen und Definitionen mit dem Zweck, die maximale Abflugmasse von Ultraleichtflugzeugen einheitlich auf 560 kg oder, wie der europäische Microlight Verband fordert, auf 600 kg zu begrenzen. Die Regelung soll auch ultraleichte Drehflügler wie Tragschrauber und Hubschrauber beinhalten. Kontrollierte Sichtflüge CVFR sollen europaweit ermöglicht werden. In \"Frankreich\" darf die Motordauerleistung bei zweisitzigen UL-Flugzeugen 60 kW (82 PS), bei einsitzigen 45 kW (60 PS) nicht überschreiten (Tragschrauber: 74 kW, 100 PS). Als Startleistung werden 74 kW (100 PS) (Tragschrauber: 88 kW, 120 PS) akzeptiert, dafür können dort auch zweimotorige Flugzeuge wie die CriCri als Ultraleichtflugzeuge zugelassen werden. In Italien dürfen sogar ultraleichte Hubschrauber mit der Ultraleichtfluglizenz geflogen werden. In der Schweiz sind nur aerodynamisch gesteuerte Ultraleichtflugzeuge mit 472,5 kg MTOW und Gesamtrettungssystem zugelassen. Sowohl zulassungs- und kennzeichnungspflichtigen als auch nur auf Antrag freiwillig eingetragenen Ultraleichtflugzeugen wird ein Kennzeichen zugewiesen. Deutsche Ultraleichtflugzeuge erhalten den nationalen Buchstaben D und vier weitere Buchstaben als Eintragungszeichen (Bsp: D-MABC). Als erster Buchstabe des Eintragungszeichens ist in Deutschland bei motorgetriebenen Luftsportgeräten nach LuftVZO Anl. 1 (zu § 14 und § 19) ein M zu verwenden. In den USA vermeidet die Federal Aviation Administration (FAA) in den Vorschriften strikt den Begriff „Ultraleichtflugzeug“, und schreibt konsequent „Ultralight Vehicle“, dieweil es ausdrücklich keine Vorschriften für die Ausgestaltung dieser auf jeden Fall einsitzigen Geräte gibt, die ohne Pilotenschein geflogen werden dürfen. Sie können nicht schneller als 55 kt (102 km/h) fliegen, müssen bei 25 kt (46 km/h) noch flugfähig sein, dürfen nicht mehr als 5 Gallonen (18,9 l) Kraftstoff mitführen und ihr Leergewicht ist strikt auf 254 lbs (115 kg) zuzüglich Gesamtrettungssystem und Schwimmer begrenzt. Zweisitzige Ultraleichtflugzeuge fallen in den USA in die neue Klasse der \"LSA\" (Light Sport Aircraft) bis 599 kg MTOW. Der Pilot eines LSA benötigt mindestens eine LSA-Pilotenlizenz [FAR 61.301ff], die zwar deutlich einfacher zu erwerben ist als eine PPL, allerdings auch erhebliche Einschränkungen hat, z.B. nur national anerkannt wird [FAR61.315(c)(8)]. Anstelle eines \"Medical\" reicht zum Erwerb dieser eingeschränkten Lizenz der Besitz eines Führerscheines, sofern das \"Medical\" nicht explizit aberkannt worden ist. Für Flüge nach Kanada oder Mexico ist mindestens eine PPL erforderlich. Anders als in Europa sind in der dortigen LSA-Klasse Einziehfahrwerk und Verstellpropeller verboten und die maximale erreichbare Geschwindigkeit auf 223 km/h begrenzt. Ultraleichtflugzeuge nach US-Verständnis dürfen hingegen mit Verstellpropeller und Einziehfahrwerk ausgestattet sein – sofern es einem Erbauer gelingen sollte, all dies in 115 kg unterzubringen. Man unterscheidet grundsätzlich zwischen \"aerodynamisch gesteuerten\" und \"gewichtskraftgesteuerten\" Ultraleichtflugzeugen. Aerodynamisch gesteuerte Ultraleichtflugzeuge. Aerodynamisch gesteuerte Ultraleichtflugzeuge werden zur Steuerung durch Ruderausschläge um Längs-, Quer- oder Hochachse gedreht, man spricht daher auch von \"Drei-Achs-Steuerung\". Außer bei Doppeldecker-Bauformen ist die Sitzanordnung in der Regel nebeneinander (Ausnahme: Sky Arrow). Diese „Dreiachser“ haben einen enormen Entwicklungsschub durchgemacht und sind inzwischen teilweise leistungsfähiger als kleine Leichtflugzeuge. Reisegeschwindigkeiten von 250 km/h sind keine Seltenheit mehr. Die Höchstgeschwindigkeit kann bei bis zu 330 km/h liegen und wird bei einigen Ultraleichtflugzeugen je nach Land nur durch die maximale Auslösegeschwindigkeit des Gesamtrettungssystems begrenzt. Als ebenfalls 3-achsig-aerodynamisch gesteuerte Sonderformen können ultraleichte Segelflugzeuge sowie Motorsegler betrachtet werden. Erstere zählen in Deutschland rechtlich allerdings nicht zu den Ultraleichtflugzeugen, sondern bilden als Gleitflugzeuge eine eigene Kategorie bei den Luftsportgeräten. Segelflugzeuge mit Klappmotor und Motorsegler bis 472,5 kg MTOW gelten als Ultraleicht-Motorsegler. In Deutschland können seit Mai 2004 darüber hinaus auch Tragschrauber als Ultraleichtflugzeug zugelassen werden, diese dürfen sogar mehr als 500 kg zulässiges Gesamtgewicht haben und sind von der Pflicht, ein Gesamtrettungssystem zu haben, ausgenommen. Gewichtskraftgesteuerte Ultraleichtflugzeuge. Gewichtskraftgesteuerte Ultraleichtflugzeuge besitzen keine Ruder, die Steuerung erfolgt durch Gewichtsverlagerung bzw. Schwenkung der gesamten Flügelfläche. Zu dieser Klasse gehören Trikes und \"fußstartfähige Ultraleichtflugzeuge\". Flugtechnische Basis für diese Ultraleichtflugzeug-Typen stellen im Prinzip in irgendeiner Form motorisierte Hängegleiter und Gleitschirme dar. Außer auf Basis dieser beiden Grundtypen oder der Startart kann eine Einteilung auch danach erfolgen, ob es sich grundsätzlich um ein \"kompaktes Fluggerät\" mit festem Motoreinbau handelt oder ob Motor und/oder das Trike alternativ nicht fest mit dem eigentlichen Luftfahrzeug verbundenen sind und dieses bei Bedarf auch ohne Motor als Hängegleiter oder Gleitschirm betrieben werden könnte. Aufgrund dieser unterschiedlichen, sich teilweise überlagernden Einteilungskriterien und der Modellvielfalt ist eine klare Systematik letztlich nicht möglich. Bei fußstartfähigen Ultraleichtflugzeugen liegt die Reisegeschwindigkeit im Allgemeinen nicht höher als 50 km/h. International finden sich Definitionen zu den verschieden Arten von Ultraleichts bei der Fédération Aéronautique Internationale (FAI). Europaweit sind weder von der internationalen Zivilluftfahrtorganisation ICAO noch von den Joint Aviation Authorities zum Thema Ultraleichtflugzeuglizenzen Bestimmungen festgelegt worden. Die Anerkennung der Lizenzen ist national sehr unterschiedlich geregelt, weshalb man nicht in jedes Land mit einem Ultraleichtflugzeug einfliegen darf. Um Ultraleichtflugzeuge fliegen zu dürfen, benötigt man in Deutschland einen SPL-F (Sportpilotenlizenz mit Beiblatt F), wobei zwischen Motorschirmen, gewichtskraftgesteuerten Ultraleichtflugzeugen (Trikes), aerodynamisch gesteuerten Ultraleichtflugzeugen und Tragschraubern auch in der Lizenz unterschieden wird. So benötigen moderne Dreiachs-Ultraleichtflugzeuge bei 200 km/h Reisegeschwindigkeit mit zwei Personen ca. 12 l/h bleifreies Superbenzin, und liegen damit beim Verbrauch pro km im Bereich moderner Diesel-PKW. In den letzten Jahren ist es zu einem Boom der Ultraleichtfliegerei gekommen. Dies liegt zum einen an der rasanten technischen Entwicklung, die Ultraleichtflugzeuge auch für viele Piloten mit Privatpilotenlizenz (PPL-A und PPL nach JAR-FCL) zu einer interessanten Alternative gemacht haben. Zum anderen ist das Ultraleichtfliegen deutlich kostengünstiger als das Fliegen mit den größeren Leichtflugzeugen. Darauf haben bereits auch viele Flugplatzbetreiber reagiert, denn ein Flugplatz muss in Deutschland für Ultraleichtflugzeuge ausdrücklich zugelassen sein. Auch auf vielen größeren Verkehrslandeplätzen mit kontrolliertem Luftraum (z. B. Mannheim City und Westerland auf Sylt) sowie einigen internationalen Verkehrsflughäfen (z. B. Flughafen Friedrichshafen, Osnabrück, Flughafen Hannover) sind inzwischen Ultraleichtflugzeuge zugelassen."
+        }
+      ]
+    },
+    "airport": {
+      "row_count": 9854,
+      "row_count_exact": true,
+      "primary_key": [
+        "airport_id"
+      ],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "airport_id",
+          "type": "smallint",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 9854,
+          "nulls": 0,
+          "min": 1,
+          "max": 13597,
+          "sample_values": [
+            2,
+            6,
+            10,
+            12,
+            14,
+            18,
+            22,
+            23
+          ]
+        },
+        {
+          "name": "iata",
+          "type": "char(3)",
+          "nullable": true,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 5613,
+          "nulls": 4241,
+          "sample_values": [
+            "AAA",
+            "AAC",
+            "AAE",
+            "AAF",
+            "AAI",
+            "AAL",
+            "AAM",
+            "AAN"
+          ]
+        },
+        {
+          "name": "icao",
+          "type": "char(4)",
+          "nullable": false,
+          "key": "UNI",
+          "indexed": true,
+          "distinct": 9854,
+          "nulls": 0,
+          "sample_values": [
+            " K S",
+            "7Y7",
+            "AGGA",
+            "AGGB",
+            "AGGC",
+            "AGGE",
+            "AGGF",
+            "AGGH"
+          ]
+        },
+        {
+          "name": "name",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 9691,
+          "nulls": 0,
+          "sample_values": [
+            "A CORUNA",
+            "A R S SPORT STRIP",
+            "A-306",
+            "A-511 AAF",
+            "A. BOUSSOUF AIN BOUCHEKIF",
+            "A.T.D. YILMA INTL",
+            "AALBORG",
+            "AARHUS"
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "airport_id": 1,
+          "iata": "LCG",
+          "icao": "LECO",
+          "name": "A CORUNA"
+        },
+        {
+          "airport_id": 2,
+          "iata": null,
+          "icao": "7Y7",
+          "name": "A R S SPORT STRIP"
+        },
+        {
+          "airport_id": 3,
+          "iata": "TID",
+          "icao": "DAOB",
+          "name": "A. BOUSSOUF AIN BOUCHEKIF"
+        }
+      ]
+    },
+    "airport_geo": {
+      "row_count": 9854,
+      "row_count_exact": true,
+      "primary_key": [
+        "airport_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "airport_id",
+          "ref_table": "airport",
+          "ref_column": "airport_id",
+          "declared": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "airport_id",
+          "type": "smallint",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 9854,
+          "nulls": 0,
+          "min": 1,
+          "max": 13597,
+          "sample_values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9
+          ]
+        },
+        {
+          "name": "name",
+          "type": "varchar(50)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 9691,
+          "nulls": 0,
+          "sample_values": [
+            "A CORUNA",
+            "A R S SPORT STRIP",
+            "A. BOUSSOUF AIN BOUCHEKIF",
+            "A.T.D. YILMA INTL",
+            "A-306",
+            "A-511 AAF",
+            "AALBORG",
+            "AARHUS"
+          ]
+        },
+        {
+          "name": "city",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 8832,
+          "nulls": 0,
+          "sample_values": [
+            "A CORUNA",
+            "BELLE PLAINE",
+            "TIARET",
+            "DIRE DAWA",
+            "CHUNCHON",
+            "PYONGTAEK",
+            "AALBORG",
+            "AARHUS"
+          ]
+        },
+        {
+          "name": "country",
+          "type": "varchar(50)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 236,
+          "nulls": 0,
+          "sample_values": [
+            "SPAIN",
+            "UNITED STATES",
+            "ALGERIA",
+            "ETHIOPIA",
+            "KOREA",
+            "DENMARK",
+            "GREENLAND",
+            "FINLAND"
+          ]
+        },
+        {
+          "name": "latitude",
+          "type": "decimal(11,8)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 9427,
+          "nulls": 0,
+          "min": -74.6875,
+          "max": 82.517778,
+          "sample_values": [
+            43.301944,
+            44.666667,
+            35.341389,
+            9.614167,
+            37.885,
+            36.96,
+            57.092778,
+            56.3
+          ]
+        },
+        {
+          "name": "longitude",
+          "type": "decimal(11,8)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 9628,
+          "nulls": 0,
+          "min": -179.873056,
+          "max": 179.339722,
+          "sample_values": [
+            -8.377222,
+            -93.783611,
+            1.466944,
+            41.86,
+            127.715,
+            127.033333,
+            9.849167,
+            10.618889
+          ]
+        },
+        {
+          "name": "geolocation",
+          "type": "point",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true
+        }
+      ],
+      "sample_rows": [
+        {
+          "airport_id": 1,
+          "name": "A CORUNA",
+          "city": "A CORUNA",
+          "country": "SPAIN",
+          "latitude": 43.301944,
+          "longitude": -8.377222
+        },
+        {
+          "airport_id": 2,
+          "name": "A R S SPORT STRIP",
+          "city": "BELLE PLAINE",
+          "country": "UNITED STATES",
+          "latitude": 44.666667,
+          "longitude": -93.783611
+        },
+        {
+          "airport_id": 3,
+          "name": "A. BOUSSOUF AIN BOUCHEKIF",
+          "city": "TIARET",
+          "country": "ALGERIA",
+          "latitude": 35.341389,
+          "longitude": 1.466944
+        }
+      ]
+    },
+    "airport_reachable": {
+      "row_count": 0,
+      "row_count_exact": true,
+      "primary_key": [
+        "airport_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "airport_id",
+          "ref_table": "airport",
+          "ref_column": "airport_id",
+          "declared": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "airport_id",
+          "type": "smallint",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "hops",
+          "type": "int",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        }
+      ],
+      "sample_rows": []
+    },
+    "booking": {
+      "row_count": 54202993,
+      "row_count_exact": false,
+      "primary_key": [
+        "booking_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "flight_id",
+          "ref_table": "flight",
+          "ref_column": "flight_id",
+          "declared": true
+        },
+        {
+          "column": "passenger_id",
+          "ref_table": "passenger",
+          "ref_column": "passenger_id",
+          "declared": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "booking_id",
+          "type": "int",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "min": 1,
+          "max": 55099798,
+          "sample_values": [
+            25014831,
+            25014832,
+            25014833,
+            25014834,
+            25014835,
+            25014836,
+            25014837,
+            25014838
+          ]
+        },
+        {
+          "name": "flight_id",
+          "type": "int",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "min": 1,
+          "max": 758657,
+          "sample_values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "name": "seat",
+          "type": "char(4)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "sample_values": [
+            "10B",
+            "10C",
+            "10E",
+            "10H",
+            "11A",
+            "11H",
+            "12C",
+            "13B"
+          ]
+        },
+        {
+          "name": "passenger_id",
+          "type": "int",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "min": 4,
+          "max": 36097,
+          "sample_values": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "name": "price",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "sample_values": [
+            110.1,
+            173.1,
+            323.15,
+            445.85,
+            198.32,
+            275.88,
+            170.03,
+            221.48
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "booking_id": 1,
+          "flight_id": 3863,
+          "seat": null,
+          "passenger_id": 2947,
+          "price": 110.1
+        },
+        {
+          "booking_id": 2,
+          "flight_id": 3863,
+          "seat": "25F",
+          "passenger_id": 20814,
+          "price": 173.1
+        },
+        {
+          "booking_id": 3,
+          "flight_id": 3863,
+          "seat": "25E",
+          "passenger_id": 33340,
+          "price": 323.15
+        }
+      ]
+    },
+    "employee": {
+      "row_count": 1000,
+      "row_count_exact": true,
+      "primary_key": [
+        "employee_id"
+      ],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "employee_id",
+          "type": "int",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 1000,
+          "nulls": 0,
+          "min": 1,
+          "max": 1000,
+          "sample_values": [
+            443,
+            629,
+            672,
+            684,
+            283,
+            364,
+            538,
+            281
+          ]
+        },
+        {
+          "name": "firstname",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 632,
+          "nulls": 0,
+          "sample_values": [
+            "Michael",
+            "Rob",
+            "David",
+            "Lance",
+            "Jonathan Taylor",
+            "Greg",
+            "Lauren",
+            "Rodney"
+          ]
+        },
+        {
+          "name": "lastname",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 857,
+          "nulls": 0,
+          "sample_values": [
+            "Ryo",
+            "Zettler",
+            "Thomas",
+            "Leslie",
+            "Harris",
+            "Schaffel",
+            "Dillard",
+            "Blunstone"
+          ]
+        },
+        {
+          "name": "birthdate",
+          "type": "date",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 974,
+          "nulls": 0,
+          "min": "1930-06-07",
+          "max": "1991-09-29",
+          "sample_values": [
+            "1973-01-22",
+            "1968-04-08",
+            "1983-07-19",
+            "1976-11-05",
+            "1981-09-04",
+            "1975-02-21",
+            "1988-06-16",
+            "1942-05-19"
+          ]
+        },
+        {
+          "name": "sex",
+          "type": "char(1)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 2,
+          "nulls": 0,
+          "sample_values": [
+            "m",
+            "f"
+          ]
+        },
+        {
+          "name": "street",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 999,
+          "nulls": 0,
+          "sample_values": [
+            "Rosenweg 78",
+            "Halsmarter 5",
+            "Neumarkter Straße 63",
+            "Vögelsbergweg 35",
+            "Lorettoweg 27",
+            "St. Marienweg 50",
+            "Moos 21",
+            "Altstadt 91"
+          ]
+        },
+        {
+          "name": "city",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 924,
+          "nulls": 0,
+          "sample_values": [
+            "Unterthiergrub",
+            "Muckendorf an der Donau",
+            "Walterschlag",
+            "Kleintal",
+            "Zedroß",
+            "Giering",
+            "Neustift im Mühlkreis",
+            "Kumberg"
+          ]
+        },
+        {
+          "name": "zip",
+          "type": "smallint",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 700,
+          "nulls": 0,
+          "min": 1130,
+          "max": 9961,
+          "sample_values": [
+            4162,
+            3424,
+            3970,
+            8124,
+            9342,
+            4654,
+            4143,
+            8044
+          ]
+        },
+        {
+          "name": "country",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 125,
+          "nulls": 0,
+          "sample_values": [
+            "Spain",
+            "United States",
+            "Algeria",
+            "Ethiopia",
+            "Korea",
+            "Denmark",
+            "Greenland",
+            "Finland"
+          ]
+        },
+        {
+          "name": "emailaddress",
+          "type": "varchar(120)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 1000,
+          "nulls": 0,
+          "sample_values": [
+            "Reggie.Barlow@cvcpaging.com",
+            "Patricia.Arquette@orange.net",
+            "Fedor.Tyutin@correo.movistar.net",
+            "Tom.Matijacic@mycellone.com",
+            "Dorian.Velinov@omnipointpcs.com",
+            "Ben.Huff@mysmart.mymobile.ph",
+            "Fatima.Torre@mysunrise.ch",
+            "Alice.Harris@vmobl.com"
+          ]
+        },
+        {
+          "name": "telephoneno",
+          "type": "varchar(30)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 1000,
+          "nulls": 0,
+          "sample_values": [
+            "04055 81801638",
+            "04131 97082561",
+            "08726 4534450",
+            "0308 38840119",
+            "01377 38233600",
+            "06842 95257270",
+            "02455 96461971",
+            "02880 74273085"
+          ]
+        },
+        {
+          "name": "salary",
+          "type": "decimal(8,2)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 999,
+          "nulls": 0,
+          "min": 1000.86,
+          "max": 2998.88,
+          "sample_values": [
+            1431.93,
+            1781.48,
+            1960.8,
+            1224.95,
+            1624.84,
+            1851.54,
+            2550.62,
+            1795.1
+          ]
+        },
+        {
+          "name": "department",
+          "type": "enum('Marketing','Buchhaltung','Management','Logistik','Flugfeld')",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "enum_values": [
+            "Marketing",
+            "Buchhaltung",
+            "Management",
+            "Logistik",
+            "Flugfeld"
+          ],
+          "distinct": 5,
+          "nulls": 0,
+          "min": "Buchhaltung",
+          "max": "Marketing",
+          "sample_values": [
+            "Buchhaltung",
+            "Logistik",
+            "Flugfeld",
+            "Marketing",
+            "Management"
+          ]
+        },
+        {
+          "name": "username",
+          "type": "varchar(20)",
+          "nullable": true,
+          "key": "UNI",
+          "indexed": true,
+          "sensitive": true
+        },
+        {
+          "name": "password",
+          "type": "char(32)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "sensitive": true
+        }
+      ],
+      "sample_rows": [
+        {
+          "employee_id": 1,
+          "firstname": "Michael",
+          "lastname": "Ryo",
+          "birthdate": "1973-01-22",
+          "sex": "m",
+          "street": "Rosenweg 78",
+          "city": "Unterthiergrub",
+          "zip": 4162,
+          "country": "Spain",
+          "emailaddress": "Reggie.Barlow@cvcpaging.com",
+          "telephoneno": "04055 81801638",
+          "salary": 1431.93,
+          "department": "Buchhaltung"
+        },
+        {
+          "employee_id": 2,
+          "firstname": "Rob",
+          "lastname": "Zettler",
+          "birthdate": "1968-04-08",
+          "sex": "m",
+          "street": "Halsmarter 5",
+          "city": "Muckendorf an der Donau",
+          "zip": 3424,
+          "country": "United States",
+          "emailaddress": "Patricia.Arquette@orange.net",
+          "telephoneno": "04131 97082561",
+          "salary": 1781.48,
+          "department": "Buchhaltung"
+        },
+        {
+          "employee_id": 3,
+          "firstname": "David",
+          "lastname": "Thomas",
+          "birthdate": "1983-07-19",
+          "sex": "m",
+          "street": "Neumarkter Straße 63",
+          "city": "Walterschlag",
+          "zip": 3970,
+          "country": "Algeria",
+          "emailaddress": "Fedor.Tyutin@correo.movistar.net",
+          "telephoneno": "08726 4534450",
+          "salary": 1960.8,
+          "department": "Logistik"
+        }
+      ]
+    },
+    "flight": {
+      "row_count": 462553,
+      "row_count_exact": true,
+      "primary_key": [
+        "flight_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "airline_id",
+          "ref_table": "airline",
+          "ref_column": "airline_id",
+          "declared": true
+        },
+        {
+          "column": "airplane_id",
+          "ref_table": "airplane",
+          "ref_column": "airplane_id",
+          "declared": true
+        },
+        {
+          "column": "flightno",
+          "ref_table": "flightschedule",
+          "ref_column": "flightno",
+          "declared": true
+        },
+        {
+          "column": "from",
+          "ref_table": "airport",
+          "ref_column": "airport_id",
+          "declared": true
+        },
+        {
+          "column": "to",
+          "ref_table": "airport",
+          "ref_column": "airport_id",
+          "declared": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "flight_id",
+          "type": "int",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 462553,
+          "nulls": 0,
+          "min": 1,
+          "max": 758657,
+          "sample_values": [
+            719,
+            33506,
+            58056,
+            90843,
+            115393,
+            148180,
+            172730,
+            205517
+          ]
+        },
+        {
+          "name": "flightno",
+          "type": "char(8)",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 9881,
+          "nulls": 0,
+          "sample_values": [
+            "AF1078",
+            "AF1289",
+            "AF1294",
+            "AF1363",
+            "AF1377",
+            "AF1389",
+            "AF1419",
+            "AF1427"
+          ]
+        },
+        {
+          "name": "from",
+          "type": "smallint",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 6158,
+          "nulls": 0,
+          "min": 1,
+          "max": 13597,
+          "sample_values": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            9,
+            10,
+            13
+          ]
+        },
+        {
+          "name": "to",
+          "type": "smallint",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 6239,
+          "nulls": 0,
+          "min": 1,
+          "max": 13597,
+          "sample_values": [
+            1,
+            4,
+            5,
+            6,
+            11,
+            12,
+            13,
+            15
+          ]
+        },
+        {
+          "name": "departure",
+          "type": "datetime",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 126990,
+          "nulls": 0,
+          "min": "2015-06-01 00:00:00",
+          "max": "2015-09-01 23:59:00",
+          "sample_values": [
+            "2015-06-01 00:00:00",
+            "2015-06-01 00:01:00",
+            "2015-06-01 00:02:00",
+            "2015-06-01 00:03:00",
+            "2015-06-01 00:04:00",
+            "2015-06-01 00:05:00",
+            "2015-06-01 00:06:00",
+            "2015-06-01 00:08:00"
+          ]
+        },
+        {
+          "name": "arrival",
+          "type": "datetime",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 130036,
+          "nulls": 0,
+          "min": "2015-06-01 01:21:00",
+          "max": "2015-09-02 21:37:00",
+          "sample_values": [
+            "2015-06-01 01:21:00",
+            "2015-06-01 01:32:00",
+            "2015-06-01 01:49:00",
+            "2015-06-01 01:59:00",
+            "2015-06-01 02:01:00",
+            "2015-06-01 02:03:00",
+            "2015-06-01 02:08:00",
+            "2015-06-01 02:14:00"
+          ]
+        },
+        {
+          "name": "airline_id",
+          "type": "smallint",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 113,
+          "nulls": 0,
+          "min": 1,
+          "max": 113,
+          "sample_values": [
+            1,
+            2
+          ]
+        },
+        {
+          "name": "airplane_id",
+          "type": "int",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 5583,
+          "nulls": 0,
+          "min": 1,
+          "max": 5583,
+          "sample_values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "flight_id": 1,
+          "flightno": "AF1078",
+          "from": 9084,
+          "to": 2658,
+          "departure": "2015-06-01 10:15:00",
+          "arrival": "2015-06-01 20:46:00",
+          "airline_id": 1,
+          "airplane_id": 2635
+        },
+        {
+          "flight_id": 2,
+          "flightno": "AF1377",
+          "from": 4478,
+          "to": 12595,
+          "departure": "2015-06-01 23:41:00",
+          "arrival": "2015-06-02 10:05:00",
+          "airline_id": 1,
+          "airplane_id": 2607
+        },
+        {
+          "flight_id": 3,
+          "flightno": "AF1518",
+          "from": 1667,
+          "to": 11740,
+          "departure": "2015-06-01 03:39:00",
+          "arrival": "2015-06-01 11:13:00",
+          "airline_id": 1,
+          "airplane_id": 2566
+        }
+      ]
+    },
+    "flight_log": {
+      "row_count": 0,
+      "row_count_exact": true,
+      "primary_key": [
+        "flight_log_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "flight_id",
+          "ref_table": "flight",
+          "ref_column": "flight_id",
+          "declared": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "flight_log_id",
+          "type": "int unsigned",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "log_date",
+          "type": "datetime",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "user",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "sample_values": []
+        },
+        {
+          "name": "flight_id",
+          "type": "int",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "flightno_old",
+          "type": "char(8)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "sample_values": []
+        },
+        {
+          "name": "flightno_new",
+          "type": "char(8)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "sample_values": []
+        },
+        {
+          "name": "from_old",
+          "type": "smallint",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "to_old",
+          "type": "smallint",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "from_new",
+          "type": "smallint",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "to_new",
+          "type": "smallint",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "departure_old",
+          "type": "datetime",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "arrival_old",
+          "type": "datetime",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "departure_new",
+          "type": "datetime",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "arrival_new",
+          "type": "datetime",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "airplane_id_old",
+          "type": "int",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "airplane_id_new",
+          "type": "int",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "airline_id_old",
+          "type": "smallint",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "airline_id_new",
+          "type": "smallint",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "min": null,
+          "max": null,
+          "sample_values": []
+        },
+        {
+          "name": "comment",
+          "type": "varchar(200)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 0,
+          "nulls": 0,
+          "sample_values": []
+        }
+      ],
+      "sample_rows": []
+    },
+    "flightschedule": {
+      "row_count": 9881,
+      "row_count_exact": true,
+      "primary_key": [
+        "flightno"
+      ],
+      "foreign_keys": [
+        {
+          "column": "airline_id",
+          "ref_table": "airline",
+          "ref_column": "airline_id",
+          "declared": true
+        },
+        {
+          "column": "from",
+          "ref_table": "airport",
+          "ref_column": "airport_id",
+          "declared": true
+        },
+        {
+          "column": "to",
+          "ref_table": "airport",
+          "ref_column": "airport_id",
+          "declared": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "flightno",
+          "type": "char(8)",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 9881,
+          "nulls": 0,
+          "sample_values": [
+            "CO3846",
+            "NI9074",
+            "AF6285",
+            "CU3365",
+            "WE1472",
+            "NI3114",
+            "DO6430",
+            "EG2459"
+          ]
+        },
+        {
+          "name": "from",
+          "type": "smallint",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 6158,
+          "nulls": 0,
+          "min": 1,
+          "max": 13597,
+          "sample_values": [
+            1,
+            2,
+            3,
+            4,
+            7,
+            9,
+            10,
+            13
+          ]
+        },
+        {
+          "name": "to",
+          "type": "smallint",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 6239,
+          "nulls": 0,
+          "min": 1,
+          "max": 13597,
+          "sample_values": [
+            1,
+            4,
+            5,
+            6,
+            11,
+            12,
+            13,
+            15
+          ]
+        },
+        {
+          "name": "departure",
+          "type": "time",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 1436,
+          "nulls": 0,
+          "min": "00:00:00",
+          "max": "23:59:00",
+          "sample_values": [
+            "10:15:00",
+            "02:52:00",
+            "19:26:00",
+            "21:32:00",
+            "23:41:00",
+            "22:27:00",
+            "11:40:00",
+            "20:31:00"
+          ]
+        },
+        {
+          "name": "arrival",
+          "type": "time",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 1440,
+          "nulls": 0,
+          "min": "00:00:00",
+          "max": "23:59:00",
+          "sample_values": [
+            "20:46:00",
+            "11:31:00",
+            "07:29:00",
+            "23:32:00",
+            "10:05:00",
+            "11:43:00",
+            "21:51:00",
+            "06:42:00"
+          ]
+        },
+        {
+          "name": "airline_id",
+          "type": "smallint",
+          "nullable": false,
+          "key": "MUL",
+          "indexed": true,
+          "distinct": 113,
+          "nulls": 0,
+          "min": 1,
+          "max": 113,
+          "sample_values": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "name": "monday",
+          "type": "tinyint(1)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 2,
+          "nulls": 0,
+          "min": 0,
+          "max": 1,
+          "sample_values": [
+            1,
+            0
+          ]
+        },
+        {
+          "name": "tuesday",
+          "type": "tinyint(1)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 2,
+          "nulls": 0,
+          "min": 0,
+          "max": 1,
+          "sample_values": [
+            1,
+            0
+          ]
+        },
+        {
+          "name": "wednesday",
+          "type": "tinyint(1)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 2,
+          "nulls": 0,
+          "min": 0,
+          "max": 1,
+          "sample_values": [
+            1,
+            0
+          ]
+        },
+        {
+          "name": "thursday",
+          "type": "tinyint(1)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 2,
+          "nulls": 0,
+          "min": 0,
+          "max": 1,
+          "sample_values": [
+            1,
+            0
+          ]
+        },
+        {
+          "name": "friday",
+          "type": "tinyint(1)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 2,
+          "nulls": 0,
+          "min": 0,
+          "max": 1,
+          "sample_values": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "saturday",
+          "type": "tinyint(1)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 2,
+          "nulls": 0,
+          "min": 0,
+          "max": 1,
+          "sample_values": [
+            1,
+            0
+          ]
+        },
+        {
+          "name": "sunday",
+          "type": "tinyint(1)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 2,
+          "nulls": 0,
+          "min": 0,
+          "max": 1,
+          "sample_values": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "flightno": "AF1078",
+          "from": 9084,
+          "to": 2658,
+          "departure": "10:15:00",
+          "arrival": "20:46:00",
+          "airline_id": 1,
+          "monday": 1,
+          "tuesday": 1,
+          "wednesday": 1,
+          "thursday": 1,
+          "friday": 0,
+          "saturday": 1,
+          "sunday": 0
+        },
+        {
+          "flightno": "AF1289",
+          "from": 3574,
+          "to": 260,
+          "departure": "02:52:00",
+          "arrival": "11:31:00",
+          "airline_id": 1,
+          "monday": 0,
+          "tuesday": 1,
+          "wednesday": 1,
+          "thursday": 1,
+          "friday": 1,
+          "saturday": 1,
+          "sunday": 0
+        },
+        {
+          "flightno": "AF1294",
+          "from": 3663,
+          "to": 8341,
+          "departure": "19:26:00",
+          "arrival": "07:29:00",
+          "airline_id": 1,
+          "monday": 0,
+          "tuesday": 0,
+          "wednesday": 1,
+          "thursday": 0,
+          "friday": 1,
+          "saturday": 0,
+          "sunday": 1
+        }
+      ]
+    },
+    "passenger": {
+      "row_count": 36095,
+      "row_count_exact": true,
+      "primary_key": [
+        "passenger_id"
+      ],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "passenger_id",
+          "type": "int",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 36095,
+          "nulls": 0,
+          "min": 4,
+          "max": 36099,
+          "sample_values": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "name": "passportno",
+          "type": "char(9)",
+          "nullable": false,
+          "key": "UNI",
+          "indexed": true,
+          "distinct": 36095,
+          "nulls": 0,
+          "sample_values": [
+            "P103014",
+            "P103015",
+            "P103016",
+            "P103017",
+            "P103018",
+            "P103019",
+            "P103020",
+            "P103021"
+          ]
+        },
+        {
+          "name": "firstname",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 8890,
+          "nulls": 0,
+          "sample_values": [
+            "Buzz",
+            "Bobby \"Blue\"",
+            "Don",
+            "Michael",
+            "Mara",
+            "Jack",
+            "Alfred",
+            "Dean"
+          ]
+        },
+        {
+          "name": "lastname",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 17667,
+          "nulls": 0,
+          "sample_values": [
+            "Aldrin",
+            "Bland",
+            "Brockett",
+            "Browne",
+            "Corday",
+            "Greene",
+            "Herrhausen",
+            "Jones"
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "passenger_id": 4,
+          "passportno": "P103014",
+          "firstname": "Buzz",
+          "lastname": "Aldrin"
+        },
+        {
+          "passenger_id": 5,
+          "passportno": "P103015",
+          "firstname": "Bobby \"Blue\"",
+          "lastname": "Bland"
+        },
+        {
+          "passenger_id": 6,
+          "passportno": "P103016",
+          "firstname": "Don",
+          "lastname": "Brockett"
+        }
+      ]
+    },
+    "passengerdetails": {
+      "row_count": 36095,
+      "row_count_exact": true,
+      "primary_key": [
+        "passenger_id"
+      ],
+      "foreign_keys": [
+        {
+          "column": "passenger_id",
+          "ref_table": "passenger",
+          "ref_column": "passenger_id",
+          "declared": true
+        }
+      ],
+      "columns": [
+        {
+          "name": "passenger_id",
+          "type": "int",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "distinct": 36095,
+          "nulls": 0,
+          "min": 4,
+          "max": 36099,
+          "sample_values": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "name": "birthdate",
+          "type": "date",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 14769,
+          "nulls": 0,
+          "min": "1930-01-02",
+          "max": "1992-12-20",
+          "sample_values": [
+            "1930-01-12",
+            "1930-01-03",
+            "1930-01-07",
+            "1930-01-30",
+            "1930-01-25",
+            "1930-01-02",
+            "1930-01-20",
+            "1930-01-04"
+          ]
+        },
+        {
+          "name": "sex",
+          "type": "char(1)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 2,
+          "nulls": 0,
+          "sample_values": [
+            "m",
+            "w"
+          ]
+        },
+        {
+          "name": "street",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 34142,
+          "nulls": 0,
+          "sample_values": [
+            "Andechsstraße 45",
+            "Archenweg 82",
+            "Bichlweg 77",
+            "Bleichenweg 38",
+            "Domanigweg 59",
+            "Etrichgasse 80",
+            "Gerhart-Hauptmann-Straße 26",
+            "Geyrstraße 90"
+          ]
+        },
+        {
+          "name": "city",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 12712,
+          "nulls": 0,
+          "sample_values": [
+            "Bad Wimsbach-Neydharting",
+            "Behamberg",
+            "Bad Blumau",
+            "Buch-Geiseldorf",
+            "Dienten am Hochkönig",
+            "Dietmanns",
+            "Dorfstetten",
+            "Gratkorn"
+          ]
+        },
+        {
+          "name": "zip",
+          "type": "smallint",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 2081,
+          "nulls": 0,
+          "min": 1010,
+          "max": 9991,
+          "sample_values": [
+            4654,
+            4441,
+            8283,
+            8272,
+            8274,
+            5652,
+            3813,
+            4392
+          ]
+        },
+        {
+          "name": "country",
+          "type": "varchar(100)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "distinct": 238,
+          "nulls": 0,
+          "sample_values": [
+            "Ethiopia",
+            "Korea",
+            "Denmark",
+            "United States",
+            "Greenland",
+            "Finland",
+            "Congo",
+            "Iran"
+          ]
+        },
+        {
+          "name": "emailaddress",
+          "type": "varchar(120)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 36087,
+          "nulls": 0,
+          "sample_values": [
+            "Michael.Browne@airtelkol.com",
+            "Mara.Corday@cvcpaging.com",
+            "Jack.Greene@my2way.com",
+            "Alfred.Herrhausen@bplmobile.com",
+            "Dean.Jones@page.metrocall.com",
+            "Elliott.Kastner@page.hit.net",
+            "Bruce.Lansbury@cwemail.com",
+            "Edgar.Lansbury@archwireless.net"
+          ]
+        },
+        {
+          "name": "telephoneno",
+          "type": "varchar(30)",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "distinct": 36095,
+          "nulls": 0,
+          "sample_values": [
+            "03022 807190",
+            "01335 64343532",
+            "08165 15262423",
+            "03133 10894292",
+            "06046 69629766",
+            "06676 24916958",
+            "02430 46754335",
+            "06086 64079779"
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "passenger_id": 4,
+          "birthdate": "1930-01-12",
+          "sex": "m",
+          "street": "Andechsstraße 45",
+          "city": "Bad Wimsbach-Neydharting",
+          "zip": 4654,
+          "country": "Ethiopia",
+          "emailaddress": "Michael.Browne@airtelkol.com",
+          "telephoneno": "03022 807190"
+        },
+        {
+          "passenger_id": 5,
+          "birthdate": "1930-01-03",
+          "sex": "w",
+          "street": "Archenweg 82",
+          "city": "Behamberg",
+          "zip": 4441,
+          "country": "Korea",
+          "emailaddress": "Mara.Corday@cvcpaging.com",
+          "telephoneno": "01335 64343532"
+        },
+        {
+          "passenger_id": 6,
+          "birthdate": "1930-01-07",
+          "sex": "m",
+          "street": "Bichlweg 77",
+          "city": "Bad Blumau",
+          "zip": 8283,
+          "country": "Korea",
+          "emailaddress": "Jack.Greene@my2way.com",
+          "telephoneno": "08165 15262423"
+        }
+      ]
+    },
+    "weatherdata": {
+      "row_count": 4626432,
+      "row_count_exact": true,
+      "primary_key": [
+        "log_date",
+        "time",
+        "station"
+      ],
+      "foreign_keys": [],
+      "columns": [
+        {
+          "name": "log_date",
+          "type": "date",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": true,
+          "min": "2005-01-01",
+          "max": "2015-12-30",
+          "sample_values": [
+            "2005-01-01",
+            "2005-01-02",
+            "2005-01-03",
+            "2005-01-04",
+            "2005-01-05"
+          ]
+        },
+        {
+          "name": "time",
+          "type": "time",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": false,
+          "sample_values": [
+            "00:00:00",
+            "00:05:00",
+            "00:10:00",
+            "00:15:00",
+            "00:20:00",
+            "00:25:00",
+            "00:30:00",
+            "00:35:00"
+          ]
+        },
+        {
+          "name": "station",
+          "type": "int",
+          "nullable": false,
+          "key": "PRI",
+          "indexed": false,
+          "sample_values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "temp",
+          "type": "decimal(3,1)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "sample_values": [
+            0.0,
+            0.1,
+            0.2,
+            0.3,
+            0.4,
+            0.5,
+            0.6,
+            0.7
+          ]
+        },
+        {
+          "name": "humidity",
+          "type": "decimal(4,1)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "sample_values": [
+            99.0,
+            100.0,
+            98.0,
+            97.0,
+            96.0,
+            95.0,
+            93.0,
+            94.0
+          ]
+        },
+        {
+          "name": "airpressure",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "sample_values": [
+            1024.0,
+            1023.0,
+            1027.0,
+            1013.0,
+            1017.0,
+            1015.0,
+            1018.0,
+            1020.0
+          ]
+        },
+        {
+          "name": "wind",
+          "type": "decimal(5,2)",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "sample_values": [
+            4.0,
+            6.0,
+            8.0,
+            5.0,
+            2.0,
+            3.0,
+            1.0,
+            0.0
+          ]
+        },
+        {
+          "name": "weather",
+          "type": "enum('Nebel-Schneefall','Schneefall','Regen','Regen-Schneefall','Nebel-Regen','Nebel-Regen-Gewitter','Gewitter','Nebel','Regen-Gewitter')",
+          "nullable": true,
+          "key": null,
+          "indexed": false,
+          "enum_values": [
+            "Nebel-Schneefall",
+            "Schneefall",
+            "Regen",
+            "Regen-Schneefall",
+            "Nebel-Regen",
+            "Nebel-Regen-Gewitter",
+            "Gewitter",
+            "Nebel",
+            "Regen-Gewitter"
+          ],
+          "sample_values": [
+            "Schneefall"
+          ]
+        },
+        {
+          "name": "winddirection",
+          "type": "smallint",
+          "nullable": false,
+          "key": null,
+          "indexed": false,
+          "sample_values": [
+            254,
+            252,
+            258,
+            250,
+            257,
+            255,
+            249,
+            234
+          ]
+        }
+      ],
+      "sample_rows": [
+        {
+          "log_date": "2005-01-01",
+          "time": "00:00:00",
+          "station": 1,
+          "temp": 0.0,
+          "humidity": 99.0,
+          "airpressure": 1024.0,
+          "wind": 4.0,
+          "weather": "Schneefall",
+          "winddirection": 254
+        },
+        {
+          "log_date": "2005-01-01",
+          "time": "00:00:00",
+          "station": 2,
+          "temp": 0.0,
+          "humidity": 100.0,
+          "airpressure": 1024.0,
+          "wind": 4.0,
+          "weather": "Schneefall",
+          "winddirection": 252
+        },
+        {
+          "log_date": "2005-01-01",
+          "time": "00:00:00",
+          "station": 3,
+          "temp": 0.0,
+          "humidity": 100.0,
+          "airpressure": 1023.0,
+          "wind": 6.0,
+          "weather": "Schneefall",
+          "winddirection": 254
+        }
+      ]
+    }
+  },
+  "log": [
+    "booking: COUNT(*) timed out (1317), using estimate 54202993"
+  ]
+}

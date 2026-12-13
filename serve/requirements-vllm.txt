@@ -1,0 +1,7 @@
+# Stage 7 serving env (WSL2 Ubuntu 24.04, separate venv ~/venvs/vllm).
+# vLLM 0.19.1 is the newest release built on PyTorch 2.10 / CUDA 12.8; newer releases use CUDA 13,
+# which needs an NVIDIA driver >= 580 (this laptop has 576.52 = CUDA 12.9).
+# Full environment snapshot for reference: requirements-vllm.lock.txt
+vllm==0.19.1
+torch==2.10.0
+requests

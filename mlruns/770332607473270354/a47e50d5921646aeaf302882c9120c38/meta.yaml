@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/projects/airportdb-text2sql/mlruns/770332607473270354/a47e50d5921646aeaf302882c9120c38/artifacts
+end_time: 1796899758188
+entry_point_name: ''
+experiment_id: '770332607473270354'
+lifecycle_stage: active
+run_id: a47e50d5921646aeaf302882c9120c38
+run_name: eval-smoke_ft
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796899757779
+status: 3
+tags: []
+user_id: harsh

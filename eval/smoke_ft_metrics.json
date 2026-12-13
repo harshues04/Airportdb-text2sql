@@ -1,0 +1,80 @@
+{
+  "name": "smoke_ft",
+  "split": "test",
+  "backend": "local",
+  "model": "unsloth/Llama-3.2-1B-Instruct",
+  "adapter": "models/llama32-1b-airportdb-lora",
+  "generation_minutes": 1.0,
+  "n": 8,
+  "execution_accuracy": 0.375,
+  "valid_sql_rate": 0.875,
+  "exact_match_rate": 0.25,
+  "by_tier": {
+    "easy": {
+      "n": 3,
+      "execution_accuracy": 1.0,
+      "valid_sql_rate": 1.0,
+      "exact_match_rate": 0.6667
+    },
+    "medium": {
+      "n": 3,
+      "execution_accuracy": 0.0,
+      "valid_sql_rate": 0.6667,
+      "exact_match_rate": 0.0
+    },
+    "hard": {
+      "n": 2,
+      "execution_accuracy": 0.0,
+      "valid_sql_rate": 1.0,
+      "exact_match_rate": 0.0
+    }
+  },
+  "by_family": {
+    "compare_to_entity": {
+      "tier": "hard",
+      "n": 1,
+      "execution_accuracy": 0.0
+    },
+    "flight_route_lookup": {
+      "tier": "medium",
+      "n": 1,
+      "execution_accuracy": 0.0
+    },
+    "flightno_airline": {
+      "tier": "medium",
+      "n": 1,
+      "execution_accuracy": 0.0
+    },
+    "having_threshold_join": {
+      "tier": "hard",
+      "n": 1,
+      "execution_accuracy": 0.0
+    },
+    "pax_trips": {
+      "tier": "medium",
+      "n": 1,
+      "execution_accuracy": 0.0
+    },
+    "wx_day_agg": {
+      "tier": "easy",
+      "n": 3,
+      "execution_accuracy": 1.0
+    }
+  },
+  "error_types": {
+    "wrong_aggregation": 1,
+    "wrong_table": 4
+  },
+  "error_types_by_tier": {
+    "easy": {},
+    "hard": {
+      "wrong_aggregation": 1,
+      "wrong_table": 1
+    },
+    "medium": {
+      "wrong_table": 3
+    }
+  },
+  "mean_output_tokens": 32.9,
+  "mean_gen_seconds": 1.67
+}

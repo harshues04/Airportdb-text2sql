@@ -1,0 +1,138 @@
+{
+  "name": "finetuned",
+  "split": "test",
+  "backend": "local",
+  "model": "unsloth/Llama-3.2-1B-Instruct",
+  "adapter": "models/llama32-1b-airportdb-lora",
+  "generation_minutes": 16.7,
+  "n": 304,
+  "execution_accuracy": 0.2895,
+  "valid_sql_rate": 0.6974,
+  "exact_match_rate": 0.1809,
+  "by_tier": {
+    "easy": {
+      "n": 93,
+      "execution_accuracy": 0.6667,
+      "valid_sql_rate": 0.8925,
+      "exact_match_rate": 0.5161
+    },
+    "medium": {
+      "n": 120,
+      "execution_accuracy": 0.1167,
+      "valid_sql_rate": 0.675,
+      "exact_match_rate": 0.0
+    },
+    "hard": {
+      "n": 91,
+      "execution_accuracy": 0.1319,
+      "valid_sql_rate": 0.5275,
+      "exact_match_rate": 0.0769
+    }
+  },
+  "by_family": {
+    "airline_schedule_count": {
+      "tier": "medium",
+      "n": 20,
+      "execution_accuracy": 0.0
+    },
+    "compare_to_entity": {
+      "tier": "hard",
+      "n": 17,
+      "execution_accuracy": 0.0
+    },
+    "date_count": {
+      "tier": "easy",
+      "n": 24,
+      "execution_accuracy": 0.9583
+    },
+    "flight_duration_agg": {
+      "tier": "medium",
+      "n": 20,
+      "execution_accuracy": 0.5
+    },
+    "flight_route_lookup": {
+      "tier": "medium",
+      "n": 40,
+      "execution_accuracy": 0.1
+    },
+    "flightno_airline": {
+      "tier": "medium",
+      "n": 20,
+      "execution_accuracy": 0.0
+    },
+    "geo_range": {
+      "tier": "easy",
+      "n": 24,
+      "execution_accuracy": 0.0
+    },
+    "having_threshold_join": {
+      "tier": "hard",
+      "n": 17,
+      "execution_accuracy": 0.0
+    },
+    "max_per_group": {
+      "tier": "hard",
+      "n": 6,
+      "execution_accuracy": 0.0
+    },
+    "name_count": {
+      "tier": "easy",
+      "n": 15,
+      "execution_accuracy": 0.6667
+    },
+    "pax_monthly": {
+      "tier": "hard",
+      "n": 17,
+      "execution_accuracy": 0.0
+    },
+    "pax_top_group": {
+      "tier": "hard",
+      "n": 17,
+      "execution_accuracy": 0.4118
+    },
+    "pax_trips": {
+      "tier": "medium",
+      "n": 20,
+      "execution_accuracy": 0.0
+    },
+    "wx_day_agg": {
+      "tier": "easy",
+      "n": 30,
+      "execution_accuracy": 0.9667
+    },
+    "wx_monthly_top": {
+      "tier": "hard",
+      "n": 17,
+      "execution_accuracy": 0.2941
+    }
+  },
+  "error_types": {
+    "wrong_aggregation": 17,
+    "wrong_table": 175,
+    "wrong_filter": 2,
+    "syntax": 6,
+    "other": 10,
+    "timeout": 2,
+    "wrong_join": 4
+  },
+  "error_types_by_tier": {
+    "easy": {
+      "wrong_table": 23,
+      "wrong_filter": 2,
+      "other": 6
+    },
+    "hard": {
+      "wrong_aggregation": 17,
+      "wrong_table": 54,
+      "syntax": 6,
+      "timeout": 2
+    },
+    "medium": {
+      "wrong_table": 98,
+      "other": 4,
+      "wrong_join": 4
+    }
+  },
+  "mean_output_tokens": 38.4,
+  "mean_gen_seconds": 3.023
+}

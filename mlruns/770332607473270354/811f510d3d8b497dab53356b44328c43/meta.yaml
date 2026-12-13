@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/projects/airportdb-text2sql/mlruns/770332607473270354/811f510d3d8b497dab53356b44328c43/artifacts
+end_time: 1796903643215
+entry_point_name: ''
+experiment_id: '770332607473270354'
+lifecycle_stage: active
+run_id: 811f510d3d8b497dab53356b44328c43
+run_name: eval-finetuned
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796903642747
+status: 3
+tags: []
+user_id: harsh

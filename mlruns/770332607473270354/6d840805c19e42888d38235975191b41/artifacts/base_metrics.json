@@ -1,0 +1,139 @@
+{
+  "name": "base",
+  "split": "test",
+  "backend": "local",
+  "model": "unsloth/Llama-3.2-1B-Instruct",
+  "adapter": null,
+  "generation_minutes": 37.1,
+  "n": 304,
+  "execution_accuracy": 0.0921,
+  "valid_sql_rate": 0.4704,
+  "exact_match_rate": 0.0,
+  "by_tier": {
+    "easy": {
+      "n": 93,
+      "execution_accuracy": 0.2581,
+      "valid_sql_rate": 0.6559,
+      "exact_match_rate": 0.0
+    },
+    "medium": {
+      "n": 120,
+      "execution_accuracy": 0.0333,
+      "valid_sql_rate": 0.5833,
+      "exact_match_rate": 0.0
+    },
+    "hard": {
+      "n": 91,
+      "execution_accuracy": 0.0,
+      "valid_sql_rate": 0.1319,
+      "exact_match_rate": 0.0
+    }
+  },
+  "by_family": {
+    "airline_schedule_count": {
+      "tier": "medium",
+      "n": 20,
+      "execution_accuracy": 0.2
+    },
+    "compare_to_entity": {
+      "tier": "hard",
+      "n": 17,
+      "execution_accuracy": 0.0
+    },
+    "date_count": {
+      "tier": "easy",
+      "n": 24,
+      "execution_accuracy": 0.375
+    },
+    "flight_duration_agg": {
+      "tier": "medium",
+      "n": 20,
+      "execution_accuracy": 0.0
+    },
+    "flight_route_lookup": {
+      "tier": "medium",
+      "n": 40,
+      "execution_accuracy": 0.0
+    },
+    "flightno_airline": {
+      "tier": "medium",
+      "n": 20,
+      "execution_accuracy": 0.0
+    },
+    "geo_range": {
+      "tier": "easy",
+      "n": 24,
+      "execution_accuracy": 0.0
+    },
+    "having_threshold_join": {
+      "tier": "hard",
+      "n": 17,
+      "execution_accuracy": 0.0
+    },
+    "max_per_group": {
+      "tier": "hard",
+      "n": 6,
+      "execution_accuracy": 0.0
+    },
+    "name_count": {
+      "tier": "easy",
+      "n": 15,
+      "execution_accuracy": 0.4
+    },
+    "pax_monthly": {
+      "tier": "hard",
+      "n": 17,
+      "execution_accuracy": 0.0
+    },
+    "pax_top_group": {
+      "tier": "hard",
+      "n": 17,
+      "execution_accuracy": 0.0
+    },
+    "pax_trips": {
+      "tier": "medium",
+      "n": 20,
+      "execution_accuracy": 0.0
+    },
+    "wx_day_agg": {
+      "tier": "easy",
+      "n": 30,
+      "execution_accuracy": 0.3
+    },
+    "wx_monthly_top": {
+      "tier": "hard",
+      "n": 17,
+      "execution_accuracy": 0.0
+    }
+  },
+  "error_types": {
+    "wrong_table": 217,
+    "syntax": 10,
+    "other": 4,
+    "timeout": 5,
+    "wrong_aggregation": 9,
+    "wrong_filter": 15,
+    "wrong_join": 16
+  },
+  "error_types_by_tier": {
+    "easy": {
+      "wrong_table": 44,
+      "other": 4,
+      "wrong_aggregation": 6,
+      "wrong_filter": 15
+    },
+    "hard": {
+      "wrong_table": 83,
+      "syntax": 5,
+      "wrong_aggregation": 3
+    },
+    "medium": {
+      "wrong_table": 90,
+      "syntax": 5,
+      "timeout": 5,
+      "wrong_join": 16
+    }
+  },
+  "mean_output_tokens": 62.6,
+  "mean_gen_seconds": 7.137
+}

@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/projects/airportdb-text2sql/mlruns/770332607473270354/4e8af088624f4375a37481cb424870cb/artifacts
+end_time: 1796894806380
+entry_point_name: ''
+experiment_id: '770332607473270354'
+lifecycle_stage: active
+run_id: 4e8af088624f4375a37481cb424870cb
+run_name: llama32-1b-airportdb-qlora-debug
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796889464041
+status: 3
+tags: []
+user_id: harsh

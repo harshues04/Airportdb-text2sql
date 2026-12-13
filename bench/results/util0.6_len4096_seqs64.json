@@ -1,0 +1,42 @@
+{
+  "tag": "util0.6_len4096_seqs64",
+  "model": "airportdb",
+  "levels": [
+    {
+      "concurrency": 10,
+      "requests": 40,
+      "errors": 0,
+      "error_samples": [],
+      "wall_seconds": 8.74,
+      "throughput_req_s": 4.58,
+      "output_tokens_s": 205.4,
+      "mean_output_tokens": 44.9,
+      "latency_p50_s": 1.951,
+      "latency_p95_s": 3.416,
+      "ttft_p50_s": 0.148,
+      "ttft_p95_s": 1.868,
+      "max_running": 10.0,
+      "max_waiting": 0.0,
+      "max_kv_cache_usage": 0.05489478499542544,
+      "preemptions": 0.0
+    },
+    {
+      "concurrency": 50,
+      "requests": 200,
+      "errors": 0,
+      "error_samples": [],
+      "wall_seconds": 13.25,
+      "throughput_req_s": 15.09,
+      "output_tokens_s": 599.2,
+      "mean_output_tokens": 39.7,
+      "latency_p50_s": 2.318,
+      "latency_p95_s": 5.878,
+      "ttft_p50_s": 0.266,
+      "ttft_p95_s": 0.711,
+      "max_running": 50.0,
+      "max_waiting": 0.0,
+      "max_kv_cache_usage": 0.11939615736505027,
+      "preemptions": 0.0
+    }
+  ]
+}
